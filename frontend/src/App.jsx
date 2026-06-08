@@ -64,17 +64,15 @@ function App() {
 
   // DELETE Student (Enhanced CRUD)
   const deleteStudent = (id) => {
-    if (window.confirm('Are you sure you want to delete this student record?')) {
-      API.delete(`/students/${id}`)
-        .then((res) => {
-          loadStudents();
-          showToast('Student record deleted successfully.', 'info');
-        })
-        .catch((err) => {
-          console.error('Error deleting student:', err);
-          showToast('Failed to delete student record.', 'error');
-        });
-    }
+    API.delete(`/students/${id}`)
+      .then((res) => {
+        loadStudents();
+        showToast('Student record deleted successfully.', 'info');
+      })
+      .catch((err) => {
+        console.error('Error deleting student:', err);
+        showToast('Failed to delete student record.', 'error');
+      });
   };
 
   // Filter students based on search term (name or course)
