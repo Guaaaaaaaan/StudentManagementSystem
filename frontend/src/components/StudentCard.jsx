@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
+
 
 function StudentCard({ student, onDelete, onUpdate }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -24,6 +26,16 @@ function StudentCard({ student, onDelete, onUpdate }) {
     setError('');
     setIsEditing(false);
   };
+
+  const handleConfirmDelete = (e) => {
+    e.preventDefault();
+    if (deleteConfirmInput === student.name) {
+      onDelete(student.id);
+      setShowDeleteConfirm(false);
+      setDeleteConfirmInput('');
+    }
+  };
+
 
   return (
     <div className={`card ${isEditing ? 'editing' : ''}`}>
@@ -90,9 +102,9 @@ function StudentCard({ student, onDelete, onUpdate }) {
       )}
 
       {/* Custom Confirmation Modal */}
-      {showDeleteConfirm && (
-        <div className="modal-overlay">
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+      {showDeleteConfirm && createPortal(
+        <div className="modal-overlay" onClick={() => { setShowDeleteConfirm(false); setDeleteConfirmInput(''); }}>
+          <form className="modal-content" onSubmit={handleConfirmDelete} onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="modal-header-icon">
                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
@@ -111,20 +123,18 @@ function StudentCard({ student, onDelete, onUpdate }) {
               onChange={(e) => setDeleteConfirmInput(e.target.value)}
               placeholder="Enter student's name"
               className="modal-input"
+              autoFocus
             />
             <div className="modal-actions">
               <button
+                type="submit"
                 className="btn btn-danger-modal"
                 disabled={deleteConfirmInput !== student.name}
-                onClick={() => {
-                  onDelete(student.id);
-                  setShowDeleteConfirm(false);
-                  setDeleteConfirmInput('');
-                }}
               >
                 Delete Student
               </button>
               <button
+                type="button"
                 className="btn btn-cancel"
                 onClick={() => {
                   setShowDeleteConfirm(false);
@@ -134,8 +144,9 @@ function StudentCard({ student, onDelete, onUpdate }) {
                 Cancel
               </button>
             </div>
-          </div>
-        </div>
+          </form>
+        </div>,
+        document.body
       )}
     </div>
   );
