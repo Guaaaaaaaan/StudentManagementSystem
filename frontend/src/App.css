@@ -364,7 +364,7 @@ body {
   justify-content: center;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--primary);
+  color: #6366f1 !important;
   margin-bottom: 1rem;
   text-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
 }
@@ -372,13 +372,13 @@ body {
 .student-name {
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: #f3f4f6 !important;
   margin-bottom: 0.25rem;
 }
 
 .student-course {
   font-size: 0.9rem;
-  color: var(--text-secondary);
+  color: #9ca3af !important;
   margin-bottom: 1.25rem;
 }
 
@@ -401,7 +401,7 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--text-secondary);
+  color: #9ca3af !important;
   transition: var(--transition-smooth);
 }
 
